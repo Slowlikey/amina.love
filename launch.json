@@ -1,0 +1,108 @@
+// -------------------------------------------------------------
+// 6. Новый вопрос с убегающей кнопкой (усиленная версия)
+// -------------------------------------------------------------
+const yesBtn = document.getElementById('valentineYes');
+const noBtn = document.getElementById('valentineNo');
+const valentineOptions = document.getElementById('valentineOptions');
+let yesSelected = false;
+let noBtnRect = noBtn.getBoundingClientRect();
+let optionsRect = valentineOptions.getBoundingClientRect();
+
+// Функция обновления координат (вызывается при перемещении и ресайзе)
+function updateRects() {
+    noBtnRect = noBtn.getBoundingClientRect();
+    optionsRect = valentineOptions.getBoundingClientRect();
+}
+
+// Проверка, находится ли курсор в опасной близости от кнопки "Нет"
+function isCursorNearby(e) {
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+    const btnCenterX = noBtnRect.left + noBtnRect.width / 2;
+    const btnCenterY = noBtnRect.top + noBtnRect.height / 2;
+    const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+    return distance < 120; // порог срабатывания
+}
+
+// Случайное смещение с учётом границ контейнера
+function getSafeOffset(currentX, currentY) {
+    const maxOffset = 150; // максимальное смещение по каждой оси
+    let newX, newY;
+    let attempts = 0;
+    const containerLeft = optionsRect.left;
+    const containerRight = optionsRect.right;
+    const containerTop = optionsRect.top;
+    const containerBottom = optionsRect.bottom;
+
+    do {
+        newX = (Math.random() - 0.5) * 2 * maxOffset;
+        newY = (Math.random() - 0.5) * 2 * maxOffset;
+        attempts++;
+        // Если слишком много попыток, выходим с последним значением (чтобы не зависнуть)
+        if (attempts > 20) break;
+    } while (
+        currentX + newX < containerLeft ||
+        currentX + newX + noBtnRect.width > containerRight ||
+        currentY + newY < containerTop ||
+        currentY + newY + noBtnRect.height > containerBottom
+    );
+    return { x: newX, y: newY };
+}
+
+// Основной обработчик движения мыши
+function handleMouseMove(e) {
+    if (yesSelected) return; // если уже ответили, кнопка не двигается
+    updateRects(); // обновляем координаты
+
+    if (isCursorNearby(e)) {
+        // Получаем текущее смещение (если уже есть transform, парсим его)
+        let currentTransform = noBtn.style.transform;
+        let currentX = 0, currentY = 0;
+        if (currentTransform && currentTransform.includes('translate')) {
+            const match = currentTransform.match(/translate\(([-\d.]+)px, ([-\d.]+)px\)/);
+            if (match) {
+                currentX = parseFloat(match[1]);
+                currentY = parseFloat(match[2]);
+            }
+        }
+        // Вычисляем новое смещение
+        const offset = getSafeOffset(noBtnRect.left + currentX, noBtnRect.top + currentY);
+        noBtn.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
+    }
+}
+
+// Вешаем обработчик на контейнер вопроса
+valentineOptions.addEventListener('mousemove', handleMouseMove);
+
+// Предотвращаем клик по "Нет" (даже если вдруг наведут и нажмут)
+noBtn.addEventListener('click', (e) => {
+    if (yesSelected) return; // уже ответили — ничего не делаем
+    e.preventDefault();
+    e.stopPropagation();
+    // Дополнительно резко отодвигаем
+    noBtn.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px)`;
+});
+
+// Обработчик для "Да"
+yesBtn.addEventListener('click', () => {
+    yesSelected = true;
+    yesBtn.classList.add('selected');
+    noBtn.classList.add('disabled');
+    // Возвращаем кнопку "Нет" на место и убираем возможность движения
+    noBtn.style.transform = 'none';
+    // Отключаем обработчик движения мыши, чтобы больше не двигалась
+    valentineOptions.removeEventListener('mousemove', handleMouseMove);
+});
+
+// Функция сброса (вызывается при reset теста)
+function resetValentineQuestion() {
+    yesSelected = false;
+    noBtn.classList.remove('disabled');
+    noBtn.style.transform = 'none';
+    yesBtn.classList.remove('selected');
+    // Возвращаем обработчик движения, если его убрали
+    valentineOptions.addEventListener('mousemove', handleMouseMove);
+}
+
+// Обновлять координаты при изменении размеров окна
+window.addEventListener('resize', updateRects);

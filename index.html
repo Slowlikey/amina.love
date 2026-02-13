@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Для Амины 💕 любовный тест</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbc7d3, #f8d5da, #ffe4ed);
+            background-size: 300% 300%;
+            animation: gradientBG 16s ease infinite;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            perspective: 1200px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 28px;
+            user-select: none;
+            opacity: 0.4;
+            animation: levitate 14s infinite ease-in-out;
+        }
+
+        @keyframes levitate {
+            0% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-30px) rotate(10deg); }
+            70% { transform: translateY(15px) rotate(-5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 20;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 250, 250, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 50px 30px 50px 30px;
+            padding: 40px 30px;
+            box-shadow: 0 30px 50px rgba(190, 80, 120, 0.3),
+                        0 0 0 2px rgba(255, 220, 230, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            text-align: center;
+            transition: transform 0.1s ease, box-shadow 0.3s;
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg);
+        }
+
+        .card:hover {
+            box-shadow: 0 40px 70px rgba(180, 70, 110, 0.4);
+            background: rgba(255, 245, 245, 0.8);
+        }
+
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 80px;
+            color: #b34167;
+            text-shadow: 0 0 10px #ffb6c1, 2px 2px 15px rgba(200, 80, 120, 0.5);
+            line-height: 1.1;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: glowPulse 3s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 15px #ffb0c0, 4px 4px 20px #e68a9e; }
+            to { text-shadow: 0 0 30px #ffb8cc, 8px 8px 30px #d45e84; }
+        }
+
+        .sub {
+            font-size: 26px;
+            font-weight: 300;
+            color: #7c3f4f;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #e9a2b2;
+            display: inline-block;
+            padding-bottom: 8px;
+            letter-spacing: 4px;
+        }
+
+        .message {
+            background: rgba(255, 240, 245, 0.7);
+            padding: 30px 25px;
+            border-radius: 70px 20px 70px 20px;
+            margin: 25px 0;
+            font-size: 22px;
+            line-height: 1.8;
+            color: #4a2a33;
+            font-weight: 400;
+            border: 1px solid rgba(255, 200, 215, 0.9);
+            box-shadow: inset 0 0 25px #ffe2eb, 0 10px 15px -8px #dba1b2;
+            transform: translateZ(15px);
+        }
+
+        .message i {
+            font-style: italic;
+            color: #b33b5c;
+        }
+
+        .heart-sign {
+            font-size: 40px;
+            color: #d44a6a;
+            margin: 15px 0;
+            animation: heartbeat 1.8s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            35% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            55% { transform: scale(1); }
+        }
+
+        /* Кнопки */
+        .surprise-btn, .test-btn {
+            background: linear-gradient(145deg, #ff90a8, #e96a88);
+            border: none;
+            padding: 18px 35px;
+            border-radius: 60px;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            box-shadow: 0 15px 25px rgba(200, 70, 100, 0.5);
+            cursor: pointer;
+            transition: all 0.25s;
+            margin: 10px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            font-family: 'Montserrat', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateZ(20px);
+        }
+
+        .test-btn {
+            background: linear-gradient(145deg, #b4a0d4, #9f80c0);
+            box-shadow: 0 15px 25px rgba(130, 80, 150, 0.4);
+        }
+
+        .surprise-btn:hover, .test-btn:hover {
+            transform: scale(1.07) translateZ(25px);
+            filter: brightness(1.05);
+        }
+
+        .surprise-btn:active, .test-btn:active {
+            transform: scale(0.97) translateZ(15px);
+        }
+
+        /* Секретное сообщение */
+        .secret-message {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(252, 220, 235, 0.8);
+            border-radius: 40px;
+            font-size: 24px;
+            font-family: 'Great Vibes', cursive;
+            color: #8e3b4f;
+            border: 3px dotted #f78ba0;
+            display: none;
+            backdrop-filter: blur(6px);
+            line-height: 1.5;
+            transform: translateZ(10px);
+        }
+
+        .secret-message.show {
+            display: block;
+            animation: softAppear 0.8s;
+        }
+
+        /* Блок теста */
+        .test-container {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(250, 235, 240, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            border: 2px solid #fbc1cc;
+            display: none;
+            transform: translateZ(15px);
+            text-align: left;
+        }
+
+        .test-container.show {
+            display: block;
+            animation: softAppear 0.8s;
+        }
+
+        .test-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 40px;
+            color: #a5385a;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 40px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border: 1px solid #ffb6c1;
+        }
+
+        .question p {
+            font-size: 22px;
+            font-weight: 600;
+            color: #832e48;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .options label {
+            font-size: 18px;
+            color: #5a2e3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 40px;
+            background: rgba(255, 230, 240, 0.5);
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: #ffe3eb;
+        }
+
+        input[type="radio"] {
+            accent-color: #d45e84;
+            width: 18px;
+            height: 18px;
+        }
+
+        .test-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .test-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #ffe2ed;
+            border-radius: 50px;
+            font-size: 24px;
+            font-family: 'Great Vibes', cursive;
+            color: #ad3b60;
+            text-align: center;
+            border: 2px solid #f7a5b8;
+            display: none;
+        }
+
+        .test-result.show {
+            display: block;
+            animation: softAppear 0.5s;
+        }
+
+        .reset-test {
+            background: #e6b0c0;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border: 1px solid white;
+            transition: 0.2s;
+        }
+
+        .reset-test:hover {
+            background: #d68da5;
+        }
+
+        .dots {
+            margin: 20px 0 5px;
+            color: #c9697e;
+            font-size: 30px;
+            letter-spacing: 16px;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Стили для нового вопроса с убегающей кнопкой */
+        .valentine-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .yes-btn, .no-btn {
+            flex: 0 1 auto;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .yes-btn {
+            background: linear-gradient(145deg, #6fbf7c, #4cae4c) !important;
+        }
+
+        .no-btn {
+            background: linear-gradient(145deg, #e07c8c, #b0306e) !important;
+            transition: transform 0.2s ease, opacity 0.3s;
+            will-change: transform;
+        }
+
+        .no-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            transform: scale(0.95) !important;
+        }
+
+        .yes-btn.selected {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffb3c6;
+        }
+
+        @keyframes softAppear {
+            from { opacity: 0; transform: translateY(20px) translateZ(5px); }
+            to { opacity: 1; transform: translateY(0) translateZ(10px); }
+        }
+
+        @keyframes flyUp {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -250%) scale(1.5); opacity: 0; }
+        }
+
+        @media (max-width: 550px) {
+            .name { font-size: 60px; }
+            .message { font-size: 19px; }
+            .surprise-btn, .test-btn { font-size: 16px; padding: 12px 20px; }
+            .question p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="floatContainer"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="card" id="card3d">
+        <div class="name">Амина ✨</div>
+        <div class="sub">моя вселенная</div>
+        
+        <div class="message">
+            <span style="font-size:32px;">🌸</span><br>
+            Ты — <i>искра</i>, что зажигает мои дни,<br>
+            <i>мелодия</i>, что звучит в сердце,<br>
+            и <i>чудо</i>, которое я обнимаю взглядом.<br>
+            <span style="display:block; margin-top:20px;">💫 С тобой даже облака кажутся ближе 💫</span>
+        </div>
+
+        <div class="heart-sign">❤️‍🔥</div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <button class="surprise-btn" id="surpriseBtn">
+                <span>🌺</span> Тыкни для волшебства <span>🌺</span>
+            </button>
+            <button class="test-btn" id="testToggleBtn">
+                <span>💕</span> Пройти любовный тест <span>💕</span>
+            </button>
+        </div>
+
+        <!-- Секретное сообщение (старое) -->
+        <div id="secretMessage" class="secret-message">
+            Амина, каждый твой взгляд — как первый рассвет.<br>
+            Ты невероятная, нежная и самая желанная.<br>
+            💘 Весь этот мир для тебя 💘
+        </div>
+
+        <!-- Блок любовного теста (новый) -->
+        <div id="testContainer" class="test-container">
+            <div class="test-title">Любовный тест для Амины 💖</div>
+            <div class="question">
+                <p>1. Что ты чувствуешь, когда видишь меня?</p>
+                <div class="options" data-question="1">
+                    <label><input type="radio" name="q1" value="3"> Сердце прыгает от радости 💓</label>
+                    <label><input type="radio" name="q1" value="2"> Тепло и уютно 🥰</label>
+                    <label><input type="radio" name="q1" value="1"> Спокойствие 😊</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>2. Наше совместное фото — это...</p>
+                <div class="options" data-question="2">
+                    <label><input type="radio" name="q2" value="3"> Шедевр, который хочется повесить на стену 🖼️</label>
+                    <label><input type="radio" name="q2" value="2"> Милое напоминание о счастье 📸</label>
+                    <label><input type="radio" name="q2" value="1"> Просто момент 🤳</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>3. Какое слово лучше описывает наши отношения?</p>
+                <div class="options" data-question="3">
+                    <label><input type="radio" name="q3" value="3"> Сказка ✨</label>
+                    <label><input type="radio" name="q3" value="2"> Гармония 🌿</label>
+                    <label><input type="radio" name="q3" value="1"> Приключение 🚀</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>4. Если бы любовь была цветом, то наша —...</p>
+                <div class="options" data-question="4">
+                    <label><input type="radio" name="q4" value="3"> Нежно-розовый, как закат 🌸</label>
+                    <label><input type="radio" name="q4" value="2"> Золотистый, как тёплый свет ☀️</label>
+                    <label><input type="radio" name="q4" value="1"> Фиолетовый, как тайна 🔮</label>
+                </div>
+            </div>
+
+            <!-- НОВЫЙ ВОПРОС: убегающий ответ (усиленная версия) -->
+            <div class="question" id="valentineQuestion">
+                <p>5. Ты станешь моей валентинкой? 💘</p>
+                <div class="valentine-options" id="valentineOptions">
+                    <button class="surprise-btn yes-btn" id="valentineYes">Да, конечно! 💕</button>
+                    <button class="test-btn no-btn" id="valentineNo">Нет 😅</button>
+                </div>
+            </div>
+
+            <div class="test-actions">
+                <button class="surprise-btn" id="submitTest" style="padding: 14px 35px;">Узнать результат</button>
+                <button class="reset-test" id="resetTest">Пройти заново</button>
+            </div>
+
+            <div id="testResult" class="test-result"></div>
+        </div>
+
+        <div class="dots">✧ ✧ ✧</div>
+        <div style="color:#ad5a6e; font-size:18px; margin-top:15px; transform:translateZ(8px);">
+            с бесконечной любовью, твой человек
+        </div>
+    </div>
+
+    <script>
+        // -------------------------------------------------------------
+        // 1. Плавающие элементы
+        // -------------------------------------------------------------
+        function createFloatingElements() {
+            const container = document.getElementById('floatContainer');
+            const symbols = ['❤️', '🌸', '✨', '🌼', '💖', '🌟', '🌺', '💕', '⭐', '🌷'];
+            const count = 45;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.classList.add('float-item');
+                const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+                el.textContent = randomSymbol;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.floor(Math.random() * 24) + 18;
+                const delay = Math.random() * 8;
+                const duration = Math.floor(Math.random() * 12) + 10;
+                const opacity = Math.random() * 0.4 + 0.2;
+                el.style.left = left + '%';
+                el.style.top = top + '%';
+                el.style.fontSize = size + 'px';
+                el.style.animationDelay = delay + 's';
+                el.style.animationDuration = duration + 's';
+                el.style.opacity = opacity;
+                el.style.color = `rgba(200, 100, 130, ${opacity+0.2})`;
+                container.appendChild(el);
+            }
+        }
+
+        // -------------------------------------------------------------
+        // 2. 3D Tilt
+        // -------------------------------------------------------------
+        const card = document.getElementById('card3d');
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            const rotateY = x * 8;
+            const rotateX = y * -6;
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+        if ('ontouchstart' in window) {
+            document.removeEventListener('mousemove', () => {});
+            card.style.transform = 'none';
+        }
+
+        // -------------------------------------------------------------
+        // 3. Конфетти
+        // -------------------------------------------------------------
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height - height;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 5 + 4;
+                this.speedX = Math.random() * 4 - 2;
+                this.color = `hsl(${Math.random() * 30 + 340}, 80%, 70%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.2;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                if (this.y > height) {
+                    this.y = -10;
+                    this.x = Math.random() * width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size * 0.4);
+                ctx.restore();
+            }
+        }
+
+        function startConfetti() {
+            if (animationId) cancelAnimationFrame(animationId);
+            particles = [];
+            for (let i = 0; i < 100; i++) {
+                particles.push(new ConfettiParticle());
+            }
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                animationId = requestAnimationFrame(animate);
+            }
+            animate();
+            setTimeout(() => {
+                if (animationId) {
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                    ctx.clearRect(0, 0, width, height);
+                }
+            }, 3000);
+        }
+
+        // -------------------------------------------------------------
+        // 4. Кнопка сюрприз (секретное сообщение + конфетти + сердечки)
+        // -------------------------------------------------------------
+        const btn = document.getElementById('surpriseBtn');
+        const secret = document.getElementById('secretMessage');
+        btn.addEventListener('click', function() {
+            secret.classList.toggle('show');
+            startConfetti();
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const flyingHeart = document.createElement('div');
+                    flyingHeart.innerHTML = ['💖','💗','💓','💕','💘'][Math.floor(Math.random()*5)];
+                    flyingHeart.style.position = 'fixed';
+                    flyingHeart.style.left = '50%';
+                    flyingHeart.style.top = '50%';
+                    flyingHeart.style.fontSize = Math.floor(Math.random() * 35 + 20) + 'px';
+                    flyingHeart.style.color = '#ff4d6d';
+                    flyingHeart.style.pointerEvents = 'none';
+                    flyingHeart.style.zIndex = '999';
+                    flyingHeart.style.animation = 'flyUp 2s ease-out forwards';
+                    flyingHeart.style.transform = 'translate(-50%, -50%)';
+                    document.body.appendChild(flyingHeart);
+                    setTimeout(() => flyingHeart.remove(), 2000);
+                }, i * 60);
+            }
+        });
+
+        // -------------------------------------------------------------
+        // 5. Тест: открытие/закрытие
+        // -------------------------------------------------------------
+        const testToggle = document.getElementById('testToggleBtn');
+        const testContainer = document.getElementById('testContainer');
+        const secretMessage = document.getElementById('secretMessage');
+
+        testToggle.addEventListener('click', () => {
+            testContainer.classList.toggle('show');
+            if (testContainer.classList.contains('show')) {
+                secretMessage.classList.remove('show');
+            }
+        });
+
+        // -------------------------------------------------------------
+        // 6. Новый вопрос с убегающей кнопкой (усиленная версия)
+        // -------------------------------------------------------------
+        const yesBtn = document.getElementById('valentineYes');
+        const noBtn = document.getElementById('valentineNo');
+        const valentineOptions = document.getElementById('valentineOptions');
+        let yesSelected = false;
+        let noBtnRect = noBtn.getBoundingClientRect();
+        let optionsRect = valentineOptions.getBoundingClientRect();
+
+        // Функция обновления координат (вызывается при перемещении и ресайзе)
+        function updateRects() {
+            noBtnRect = noBtn.getBoundingClientRect();
+            optionsRect = valentineOptions.getBoundingClientRect();
+        }
+
+        // Проверка, находится ли курсор в опасной близости от кнопки "Нет"
+        function isCursorNearby(e) {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            const btnCenterX = noBtnRect.left + noBtnRect.width / 2;
+            const btnCenterY = noBtnRect.top + noBtnRect.height / 2;
+            const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+            return distance < 120; // порог срабатывания
+        }
+
+        // Случайное смещение с учётом границ контейнера
+        function getSafeOffset(currentX, currentY) {
+            const maxOffset = 150; // максимальное смещение по каждой оси
+            let newX, newY;
+            let attempts = 0;
+            const containerLeft = optionsRect.left;
+            const containerRight = optionsRect.right;
+            const containerTop = optionsRect.top;
+            const containerBottom = optionsRect.bottom;
+
+            do {
+                newX = (Math.random() - 0.5) * 2 * maxOffset;
+                newY = (Math.random() - 0.5) * 2 * maxOffset;
+                attempts++;
+                // Если слишком много попыток, выходим с последним значением (чтобы не зависнуть)
+                if (attempts > 20) break;
+            } while (
+                currentX + newX < containerLeft ||
+                currentX + newX + noBtnRect.width > containerRight ||
+                currentY + newY < containerTop ||
+                currentY + newY + noBtnRect.height > containerBottom
+            );
+            return { x: newX, y: newY };
+        }
+
+        // Основной обработчик движения мыши
+        function handleMouseMove(e) {
+            if (yesSelected) return; // если уже ответили, кнопка не двигается
+            updateRects(); // обновляем координаты
+
+            if (isCursorNearby(e)) {
+                // Получаем текущее смещение (если уже есть transform, парсим его)
+                let currentTransform = noBtn.style.transform;
+                let currentX = 0, currentY = 0;
+                if (currentTransform && currentTransform.includes('translate')) {
+                    const match = currentTransform.match(/translate\(([-\d.]+)px, ([-\d.]+)px\)/);
+                    if (match) {
+                        currentX = parseFloat(match[1]);
+                        currentY = parseFloat(match[2]);
+                    }
+                }
+                // Вычисляем новое смещение
+                const offset = getSafeOffset(noBtnRect.left + currentX, noBtnRect.top + currentY);
+                noBtn.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
+            }
+        }
+
+        // Вешаем обработчик на контейнер вопроса
+        valentineOptions.addEventListener('mousemove', handleMouseMove);
+
+        // Предотвращаем клик по "Нет" (даже если вдруг наведут и нажмут)
+        noBtn.addEventListener('click', (e) => {
+            if (yesSelected) return; // уже ответили — ничего не делаем
+            e.preventDefault();
+            e.stopPropagation();
+            // Дополнительно резко отодвигаем
+            noBtn.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px)`;
+        });
+
+        // Обработчик для "Да"
+        yesBtn.addEventListener('click', () => {
+            yesSelected = true;
+            yesBtn.classList.add('selected');
+            noBtn.classList.add('disabled');
+            // Возвращаем кнопку "Нет" на место и убираем возможность движения
+            noBtn.style.transform = 'none';
+            // Отключаем обработчик движения мыши, чтобы больше не двигалась
+            valentineOptions.removeEventListener('mousemove', handleMouseMove);
+        });
+
+        // Функция сброса (вызывается при reset теста)
+        function resetValentineQuestion() {
+            yesSelected = false;
+            noBtn.classList.remove('disabled');
+            noBtn.style.transform = 'none';
+            yesBtn.classList.remove('selected');
+            // Возвращаем обработчик движения, если его убрали
+            valentineOptions.addEventListener('mousemove', handleMouseMove);
+        }
+
+        // Обновлять координаты при изменении размеров окна
+        window.addEventListener('resize', updateRects);
+
+        // -------------------------------------------------------------
+        // 7. Логика основного теста (с учётом пятого вопроса)
+        // -------------------------------------------------------------
+        const submitTest = document.getElementById('submitTest');
+        const resetTest = document.getElementById('resetTest');
+        const testResult = document.getElementById('testResult');
+        const radioGroups = document.querySelectorAll('input[type="radio"]');
+
+        function calculateResult() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            
+            if (!q1 || !q2 || !q3 || !q4) {
+                alert('Ответь на первые четыре вопроса, милая! 😊');
+                return null;
+            }
+
+            // Проверка пятого вопроса
+            if (!yesSelected) {
+                alert('А как же ответ на вопрос про валентинку? Нажми «Да, конечно!» 💕');
+                return null;
+            }
+
+            const total = [q1, q2, q3, q4].reduce((sum, input) => sum + parseInt(input.value), 0) + 3; // +3 за "Да"
+            return total;
+        }
+
+        submitTest.addEventListener('click', () => {
+            const total = calculateResult();
+            if (total === null) return;
+
+            let message = '';
+            if (total >= 14) { // раньше макс было 12, теперь +3 = 15, но для мягкости оставим градации
+                message = '💞 Ты набрала ' + total + ' из 15 сердечек! Наша любовь — самая настоящая сказка, и я безумно счастлив, что ты у меня есть. Ты — моё вдохновение! 💞';
+            } else if (total >= 11) {
+                message = '💗 ' + total + ' сердечек! У нас глубокая и тёплая связь. С тобой каждый день особенный. Я тебя обожаю! 💗';
+            } else {
+                message = '💖 ' + total + ' сердечек (из 15). Но знаешь, для меня ты всегда 100% идеальна. Каждый твой ответ делает меня счастливее! 💖';
+            }
+
+            testResult.textContent = message;
+            testResult.classList.add('show');
+            startConfetti();
+        });
+
+        resetTest.addEventListener('click', () => {
+            radioGroups.forEach(radio => radio.checked = false);
+            testResult.classList.remove('show');
+            resetValentineQuestion(); // сброс пятого вопроса
+        });
+
+        // Дополнительно при открытии теста можно сбросить (опционально)
+        // testToggle.addEventListener('click', () => {
+        //     if (testContainer.classList.contains('show')) {
+        //         resetValentineQuestion();
+        //     }
+        // });
+
+        // -------------------------------------------------------------
+        // 8. Имя с наведением
+        // -------------------------------------------------------------
+        const nameElement = document.querySelector('.name');
+        const originalText = nameElement.textContent;
+        nameElement.addEventListener('mouseenter', () => {
+            nameElement.textContent = 'Аминочка 💞';
+        });
+        nameElement.addEventListener('mouseleave', () => {
+            nameElement.textContent = originalText;
+        });
+
+        // -------------------------------------------------------------
+        // Запуск
+        // -------------------------------------------------------------
+        createFloatingElements();
+    </script>
+</body>
+</html>
